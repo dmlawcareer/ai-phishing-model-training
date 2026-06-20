@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Phishing Forensics Engine</title>
+    <style>
+        body { font-family: 'Courier New', monospace; background: #0d1117; color: #c9d1d9; padding: 40px; }
+        .container { max-width: 800px; margin: 0 auto; background: #161b22; padding: 30px; border-radius: 8px; border: 1px solid #30363d; }
+        h1 { color: #58a6ff; border-bottom: 1px solid #30363d; padding-bottom: 10px; }
+        input[type="text"] { width: 80%; padding: 12px; background: #0d1117; color: #fff; border: 1px solid #30363d; border-radius: 4px; }
+        button { padding: 12px 24px; background: #238636; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        button:hover { background: #2ea043; }
+        .result { margin-top: 30px; padding: 20px; border-radius: 4px; font-size: 1.2em; font-weight: bold; background: #21262d; border-left: 5px solid #58a6ff; }
+        .features-panel { margin-top: 20px; background: #0d1117; padding: 15px; border-radius: 4px; font-size: 0.9em; }
+        .metric { color: #d2a8ff; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧟 Frankenstein Phishing Detector v1.0</h1>
+        <p>Submit a live URL path to observe the lexical extraction and predictive classification rules in real-time.</p>
+        
+        <form method="POST">
+            <input type="text" name="url" placeholder="https://secure-login-update-verify.com/auth" value="{{ url }}" required>
+            <button type="submit">STRIKE</button>
+        </form>
+
+        {% if prediction %}
+            <div class="result">
+                {{ prediction }}
+            </div>
+            
+            <h3>📊 Extracted Feature Vectors:</h3>
+            <div class="features-panel">
+                {% for key, val in features.items() %}
+                    <strong>{{ key }}:</strong> <span class="metric">{{ val }}</span><br>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
